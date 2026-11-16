@@ -58,6 +58,7 @@ static void filereq_cocoa_free(void *sptr) {
 
 static char *load_filename(void *sptr, char const *title) {
 	struct cocoa_filereq_interface *frcocoa = sptr;
+	(void)frcocoa;
 	NSWindow *keyWindow = [[NSApplication sharedApplication] keyWindow];
 	NSOpenPanel *dialog = [NSOpenPanel openPanel];
 	NSString *ntitle = [[NSString alloc] initWithUTF8String:title];
@@ -75,6 +76,7 @@ static char *load_filename(void *sptr, char const *title) {
 
 static char *save_filename(void *sptr, char const *title) {
 	struct cocoa_filereq_interface *frcocoa = sptr;
+	(void)frcocoa;
 	NSWindow *keyWindow = [[NSApplication sharedApplication] keyWindow];
 	NSSavePanel *dialog = [NSSavePanel savePanel];
 	NSString *ntitle = [[NSString alloc] initWithUTF8String:title];
