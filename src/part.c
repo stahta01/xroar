@@ -50,6 +50,7 @@ extern const struct machine_partdb_entry mc10_part;
 
 extern const struct cart_partdb_entry cart_rom_part;
 extern const struct cart_partdb_entry deltados_part;
+extern const struct cart_partdb_entry dfx_part;
 extern const struct cart_partdb_entry dragondos_part;
 extern const struct cart_partdb_entry gmc_part;
 extern const struct cart_partdb_entry idecart_part;
@@ -78,6 +79,7 @@ extern const struct partdb_entry sn74ls785_part;
 extern const struct partdb_entry samx8_part;
 extern const struct partdb_entry mos6551_part;
 extern const struct partdb_entry sn76489_part;
+extern const struct partdb_entry dfx_audio_part;
 extern const struct partdb_entry spi65_part;
 extern const struct partdb_entry tcc1014_1986_part;
 extern const struct partdb_entry tcc1014_1987_part;
@@ -112,6 +114,7 @@ const struct partdb_entry *partdb[] = {
 #ifdef WANT_CART_ARCH_DRAGON
 	(const struct partdb_entry *)&cart_rom_part,
 	(const struct partdb_entry *)&deltados_part,
+	(const struct partdb_entry *)&dfx_part,
 	(const struct partdb_entry *)&dragondos_part,
 	(const struct partdb_entry *)&gmc_part,
 	(const struct partdb_entry *)&orch90_part,
@@ -176,6 +179,7 @@ const struct partdb_entry *partdb[] = {
 	&wd2797_part,
 	&spi65_part,
 	&spi_sdcard_part,
+	&dfx_audio_part,
 #endif
 
 #ifdef WANT_CART_ARCH_MC10

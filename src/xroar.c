@@ -526,6 +526,10 @@ static char const * const default_config[] = {
 	"cart gmc",
 	"cart-desc 'Games Master Cartridge'",
 	"cart-type gmc",
+	// DragonFX
+	"cart dfx",
+	"cart-desc 'DragonFX'",
+	"cart-type dfx",
 	// Orchestra 90
 	"cart orch90",
 	"cart-desc 'Orchestra-90 CC'",

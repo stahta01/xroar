@@ -132,6 +132,7 @@ endif
 if CART_ARCH_DRAGON
 xroar_SOURCES += \
 	deltados.c \
+	dfx.c dfx_audio.c dfx_audio.h dfx_dds_lut_init.h \
 	dragondos.c \
 	gmc.c \
 	ide.c ide.h \
