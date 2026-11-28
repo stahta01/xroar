@@ -1,3 +1,5 @@
+ * MC6821 interrupt timing fixes [by Ian Wellock]
+
 Version 1.13.1, Sun 15 Nov 2026
 
  * Fix 16-byte VDG-compatible modes in GIME
