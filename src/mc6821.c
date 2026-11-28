@@ -387,7 +387,14 @@ void mc6821_write(struct MC6821 *pia, uint16_t A, uint8_t D) {
 
 static void do_irq(void *sptr) {
 	struct MC6821_side *side = sptr;
-	side->irq = (IRQ1_ENABLED(side) && side->irq1_received) || (IRQ2_ENABLED(side) && side->irq2_received);
+	// There are two sources of IRQ.  Based on what works with software, it
+	// would appear that each source is gated with its own enable
+	// configuration, and the delayed IRQ output is inhibited only if both
+	// are disabled.  In the case that a triggered IRQ is disabled before
+	// the IRQ output sees the change, it will only be inhibited if _both_
+	// sources are disabled.  Ian Wellock determined the logic combination
+	// here that worked.
+	side->irq = IRQ1_ENABLED(side) || IRQ2_ENABLED(side);
 }
 
 static void do_strobe_cx2(void *sptr) {
