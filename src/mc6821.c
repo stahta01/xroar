@@ -387,7 +387,7 @@ void mc6821_write(struct MC6821 *pia, uint16_t A, uint8_t D) {
 
 static void do_irq(void *sptr) {
 	struct MC6821_side *side = sptr;
-	side->irq = 1;
+	side->irq = (IRQ1_ENABLED(side) && side->irq1_received) || (IRQ2_ENABLED(side) && side->irq2_received);
 }
 
 static void do_strobe_cx2(void *sptr) {
