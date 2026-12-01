@@ -14,9 +14,6 @@
 
 #include "top-config.h"
 
-// for setenv()
-#define _POSIX_C_SOURCE 200112L
-
 #include <assert.h>
 #include <stdlib.h>
 

@@ -12,9 +12,6 @@
  * See COPYING.GPL for redistribution conditions.
  */
 
-// for fmemopen
-#define _POSIX_C_SOURCE 200809L
-
 #include "top-config.h"
 
 #include <stdlib.h>

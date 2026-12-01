@@ -14,9 +14,6 @@
 
 #include "top-config.h"
 
-// for strnlen
-#define _POSIX_C_SOURCE 200809L
-
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>

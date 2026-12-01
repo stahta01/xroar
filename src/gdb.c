@@ -34,13 +34,6 @@
 
 #include "top-config.h"
 
-// for addrinfo, struct timeval
-#define _POSIX_C_SOURCE 200112L
-// For strsep
-#define _DEFAULT_SOURCE
-#define _BSD_SOURCE
-#define _DARWIN_C_SOURCE
-
 #include <assert.h>
 #include <ctype.h>
 #include <errno.h>

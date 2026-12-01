@@ -14,11 +14,6 @@
 
 #include "top-config.h"
 
-// For strsep()
-#define _DEFAULT_SOURCE
-#define _BSD_SOURCE
-#define _DARWIN_C_SOURCE
-
 #include <fcntl.h>
 #include <glob.h>
 #include <linux/joystick.h>

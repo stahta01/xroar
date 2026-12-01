@@ -19,9 +19,6 @@
 
 #include "top-config.h"
 
-// for struct timespec, gettimeofday
-#define _POSIX_C_SOURCE 200112L
-
 #include <errno.h>
 #include <pthread.h>
 #include <stdio.h>

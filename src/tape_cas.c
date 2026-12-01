@@ -19,9 +19,6 @@
 
 #include "top-config.h"
 
-// for off_t based functions
-#define _POSIX_C_SOURCE 200112L
-
 #include <assert.h>
 #include <errno.h>
 #include <stdio.h>
