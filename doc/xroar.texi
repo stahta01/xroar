@@ -1157,6 +1157,16 @@ ROM installed, and to not auto-start.
 
 @c
 
+@node DragonFX Cartridge
+@subsection DragonFX Cartridge
+
+Stewart Orchard's DragonFX cartridge.  Provides bank-switched ROM, ROM disk,
+native audio and SN76489 sound chip emulation.
+
+Type @samp{dfx}.  Built-in cartridge profile: @samp{dfx}.
+
+@c
+
 @node Orchestra 90-CC sound cartridge
 @subsection Orchestra 90-CC sound cartridge
 
