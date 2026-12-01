@@ -172,7 +172,9 @@ int rombank_load_image(struct rombank *rb, unsigned slot, const char *filename, 
 	}
 
 	if (file_size < 0 || offset >= file_size || (fd && fseeko(fd, offset, SEEK_SET) < 0)) {
-		fclose(fd);
+		if (fd) {
+			fclose(fd);
+		}
 		return -1;
 	}
 	file_size -= offset;
