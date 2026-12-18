@@ -55,6 +55,16 @@
 
 #if defined(__APPLE_CC__)
 # include <OpenGL/gl.h>
+#elif defined(__MSYS__)
+# include <SDL3/SDL.h>
+# include <SDL3/SDL_opengl.h>
+//# include "logging.h"
+  typedef void (APIENTRY * PFNGLGENFRAMEBUFFERSPROC)(GLsizei n, GLuint *framebuffers);
+  typedef void (APIENTRY * PFNGLBINDFRAMEBUFFERPROC)(GLenum target, GLuint framebuffer);
+  typedef void (APIENTRYP PFNGLFRAMEBUFFERTEXTURE2DPROC) (GLenum target, GLenum attachment, GLenum textarget, GLuint texture, GLint level);
+  typedef void (APIENTRY *PFNGLDELETEFRAMEBUFFERSPROC)(GLsizei n, const GLuint *framebuffers);
+  typedef void (APIENTRYP PFNGLBLITFRAMEBUFFERPROC) (GLint srcX0, GLint srcY0, GLint srcX1, GLint srcY1,
+                GLint dstX0, GLint dstY0, GLint dstX1, GLint dstY1, GLbitfield mask, GLenum filter);
 #else
 # include <GL/gl.h>
 #endif
@@ -94,6 +104,14 @@ void vo_opengl_free(void *sptr) {
 	struct vo_opengl_interface *vogl = sptr;
 	struct vo_interface *vo = &vogl->vo;
 	struct vo_render *vr = vo->renderer;
+
+    PFNGLDELETEFRAMEBUFFERSPROC glDeleteFramebuffers = 
+        (PFNGLDELETEFRAMEBUFFERSPROC)SDL_GL_GetProcAddress("glDeleteFramebuffers");
+    if (!glDeleteFramebuffers) {
+        //LOG_ERROR("Failed to load OpenGL framebuffer functions!");
+        exit(EXIT_FAILURE);
+    }
+
 	vo_render_free(vr);
 	glDeleteTextures(1, &vogl->texture.num);
 	glDeleteFramebuffers(1, &vogl->blit_fbo);
@@ -191,6 +209,20 @@ static void update_viewport(struct vo_opengl_interface *vogl) {
 	int hw = vp_w / 2;
 	int hh = vp_h;
 
+    PFNGLGENFRAMEBUFFERSPROC glGenFramebuffers = 
+        (PFNGLGENFRAMEBUFFERSPROC)SDL_GL_GetProcAddress("glGenFramebuffers");
+    PFNGLBINDFRAMEBUFFERPROC glBindFramebuffer = 
+        (PFNGLBINDFRAMEBUFFERPROC)SDL_GL_GetProcAddress("glBindFramebuffer");
+    PFNGLDELETEFRAMEBUFFERSPROC glDeleteFramebuffers = 
+        (PFNGLDELETEFRAMEBUFFERSPROC)SDL_GL_GetProcAddress("glDeleteFramebuffers");
+    PFNGLFRAMEBUFFERTEXTURE2DPROC glFramebufferTexture2D = 
+        (PFNGLFRAMEBUFFERTEXTURE2DPROC)SDL_GL_GetProcAddress("glFramebufferTexture2D");
+
+    if (!glGenFramebuffers || !glBindFramebuffer || !glDeleteFramebuffers || !glFramebufferTexture2D) {
+        //LOG_ERROR("Failed to load OpenGL framebuffer functions!");
+        exit(EXIT_FAILURE);
+    }
+
 	glDeleteTextures(1, &vogl->texture.num);
 	glGenTextures(1, &vogl->texture.num);
 	glBindTexture(GL_TEXTURE_2D, vogl->texture.num);
@@ -251,6 +283,16 @@ void vo_opengl_draw(void *sptr) {
 	struct vo_opengl_interface *vogl = sptr;
 	struct vo_interface *vo = &vogl->vo;
 	struct vo_render *vr = vogl->vo.renderer;
+
+    PFNGLBINDFRAMEBUFFERPROC glBindFramebuffer = 
+        (PFNGLBINDFRAMEBUFFERPROC)SDL_GL_GetProcAddress("glBindFramebuffer");
+    PFNGLBLITFRAMEBUFFERPROC glBlitFramebuffer = 
+        (PFNGLBLITFRAMEBUFFERPROC)SDL_GL_GetProcAddress("glBlitFramebuffer");
+
+    if (!glBindFramebuffer || !glBlitFramebuffer) {
+        //LOG_ERROR("Failed to load OpenGL framebuffer functions!");
+        exit(EXIT_FAILURE);
+    }
 
 	glClear(GL_COLOR_BUFFER_BIT);
 
