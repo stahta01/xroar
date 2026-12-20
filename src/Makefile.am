@@ -570,13 +570,13 @@ windows32/xroar.o: windows32/resources.h windows32/resources.rc
 
 endif
 
-WIN2RC = $(top_builddir)/tools/win2rc
+#WIN2RC = $(top_builddir)/tools/win2rc
 
-windows32/resources.h: windows32/resources.win
-	$(WIN2RC) -o $@ -h -m XROAR_WINDOWS_RESOURCES_H_ $<
+#windows32/resources.h: windows32/resources.win
+#	$(WIN2RC) -o $@ -h -m XROAR_WINDOWS_RESOURCES_H_ $<
 
-windows32/resources.rc: windows32/resources.win
-	$(WIN2RC) -o $@ -r $<
+#windows32/resources.rc: windows32/resources.win
+#	$(WIN2RC) -o $@ -r $<
 
 BUILT_SOURCES += \
 	windows32/resources.h windows32/resources.rc
