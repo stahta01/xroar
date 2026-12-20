@@ -1433,7 +1433,7 @@ void xroar_shutdown(void) {
 
 static bool have_autosave_flag_file(void) {
 	bool have_flag_file = 0;
-	sds flag_file = path_interp(AUTOSAVE_PREFIX""PSEP"autosave");
+	sds flag_file = path_interp("~/.xroar/autosave");
 	struct stat statbuf;
 	have_flag_file = (stat(flag_file, &statbuf) == 0);
 	sdsfree(flag_file);
@@ -1447,7 +1447,7 @@ static bool create_autosave_flag_file(void) {
 	}
 
 	// Create prefix directory if not present
-	sds prefix = path_interp(AUTOSAVE_PREFIX);
+	sds prefix = path_interp("~/.xroar");
 	struct stat statbuf;
 	if (stat(prefix, &statbuf) == 0) {
 		if ((statbuf.st_mode & S_IFMT) != S_IFDIR) {
@@ -1469,7 +1469,7 @@ static bool create_autosave_flag_file(void) {
 	}
 	sdsfree(prefix);
 
-	sds flag_file = path_interp(AUTOSAVE_PREFIX""PSEP"autosave");
+	sds flag_file = path_interp("~/.xroar/autosave");
 	FILE *fd = fopen(flag_file, "wb");
 	if (!fd) {
 		LOG_MOD_WARN("config", "%s: %s\n", flag_file, strerror(errno));
@@ -1483,7 +1483,7 @@ static bool create_autosave_flag_file(void) {
 
 static void remove_autosave_flag_file(void) {
 	if (have_autosave_flag_file()) {
-		sds flag_file = path_interp(AUTOSAVE_PREFIX""PSEP"autosave");
+		sds flag_file = path_interp("~/.xroar/autosave");
 		if (unlink(flag_file) != 0) {
 			LOG_MOD_WARN("config", "%s: %s\n", flag_file, strerror(errno));
 		}
@@ -1492,7 +1492,7 @@ static void remove_autosave_flag_file(void) {
 }
 
 void xroar_save_config_file(void) {
-	sds filename = path_interp(AUTOSAVE_PREFIX""PSEP"xroar.conf");
+	sds filename = path_interp("~/.xroar/xroar.conf");
 
 	// If config exists and backup doesn't, move config to backup
 	sds backup_filename = sdsdup(filename);
